@@ -1381,9 +1381,14 @@ class KlarnaOrderController extends KlarnaOrderController_parent
 
         //if a guest user with this mail already exists, overwrite it
         $db = DatabaseProvider::getDb(DatabaseProvider::FETCH_MODE_ASSOC);
-        $sql = "SELECT oxid FROM oxuser where oxusername = ?";
+        $sql = "SELECT oxid FROM oxuser where oxusername = :email";
+        $params = [':email' => $address['email']];
+        if (!Registry::getConfig()->getConfigParam('blMallUsers')) {
+            $sql .= " AND `oxshopid` = :shopid";
+            $params[':shopid'] = Registry::getConfig()->getShopId();
+        }
 
-        if ([$address['email']] && $fakeUserId = $db->getOne($sql,[$address['email']])) {
+        if ([$address['email']] && $fakeUserId = $db->getOne($sql, $params)) {
             $fakeUser = oxNew(User::class);
             $fakeUser->load($fakeUserId);
             // remove former created tmp-user

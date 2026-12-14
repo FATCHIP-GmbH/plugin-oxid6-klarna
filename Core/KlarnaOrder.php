@@ -145,7 +145,7 @@ class KlarnaOrder extends BaseModel
 
             if ($this->isValidationEnabled()) {
                 $this->_aOrderData["merchant_urls"]["validation"] =
-                    $sSSLShopURL . "?cl=KlarnaValidate&s=$sessionId";
+                    $sSSLShopURL . "?cl=KlarnaValidate$urlShopParam&s=$sessionId";
             }
 
             if (!empty($cancellationTerms)) {
