@@ -1,3 +1,7 @@
+### 5.8.13
+* fix Klarna user lookup by email not respecting mall users
+* fix missing shop id in Klarna validate order url
+
 ### 5.8.12
 * fix changes in order data after KEX session creation (e.g. shipping cost changed) breaking the finalize call
 * reset Klarna Express data when leaving checkout, also add CMS pages to whitelist so ToC and withdrawal pages don't break checkout
